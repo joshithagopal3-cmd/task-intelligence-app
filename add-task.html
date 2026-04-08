@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Intelligence — Add Task</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="add-task">
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">
+        <div class="nav-logo">🧠</div>
+        <span class="nav-title">Task Intelligence</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">
+          <span class="icon">🏠</span>
+          <span class="link-text">Dashboard</span>
+        </a>
+        <a href="add-task.html" class="nav-link active">
+          <span class="icon">➕</span>
+          <span class="link-text">Add Task</span>
+        </a>
+        <a href="board.html" class="nav-link">
+          <span class="icon">🗂</span>
+          <span class="link-text">Board</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page">
+
+    <!-- Header -->
+    <div class="page-header text-center">
+      <h1 class="page-title">Add a New Task</h1>
+      <p class="page-subtitle">Define your task and let the AI match it to your energy</p>
+    </div>
+
+    <!-- Form -->
+    <div class="form-wrap">
+      <div class="form-card">
+
+        <div class="form-card-header">
+          <div class="form-card-title">Task Details</div>
+          <div class="form-card-sub">Fill in the details to help the AI suggest this task at the right time</div>
+        </div>
+
+        <div class="form-body">
+          <form id="task-form" novalidate>
+
+            <!-- Task Name -->
+            <div class="form-group">
+              <label class="form-label" for="task-name">Task Name</label>
+              <input
+                class="form-input"
+                type="text"
+                id="task-name"
+                placeholder="e.g., Review chapter 5 notes"
+                maxlength="100"
+                required
+                autocomplete="off"
+              />
+            </div>
+
+            <!-- Category -->
+            <div class="form-group">
+              <label class="form-label" for="task-category">Category</label>
+              <div class="select-wrap">
+                <select class="form-select" id="task-category" required>
+                  <option value="Study">📚 Study</option>
+                  <option value="Work">💼 Work</option>
+                  <option value="Personal">🙋 Personal</option>
+                </select>
+                <span class="select-arrow">▼</span>
+              </div>
+            </div>
+
+            <!-- Difficulty -->
+            <div class="form-group">
+              <label class="form-label">Difficulty</label>
+              <div class="difficulty-group">
+                <button type="button" class="diff-btn" data-value="easy">🟢 Easy</button>
+                <button type="button" class="diff-btn" data-value="medium">🟡 Medium</button>
+                <button type="button" class="diff-btn" data-value="hard">🔴 Hard</button>
+              </div>
+            </div>
+
+            <!-- Estimated Time -->
+            <div class="form-group">
+              <label class="form-label" for="task-time">Estimated Time</label>
+              <div class="time-input-wrap">
+                <input
+                  class="form-input"
+                  type="number"
+                  id="task-time"
+                  placeholder="30"
+                  min="1"
+                  max="480"
+                  style="padding-right: 60px;"
+                />
+                <span class="time-unit">minutes</span>
+              </div>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="btn-submit">
+              <span>✅</span> Save Task
+            </button>
+
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Back link -->
+      <div class="text-center mt-2">
+        <a href="index.html" style="font-size:0.875rem; color:var(--text-muted); text-decoration:none;">
+          ← Back to Dashboard
+        </a>
+      </div>
+
+    </div>
+
+  </div><!-- /page -->
+
+  <div class="toast" id="toast"></div>
+
+  <script src="storage.js"></script>
+  <script src="ai.js"></script>
+  <script src="ui.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

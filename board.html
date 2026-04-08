@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Intelligence — Board</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="board">
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">
+        <div class="nav-logo">🧠</div>
+        <span class="nav-title">Task Intelligence</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">
+          <span class="icon">🏠</span>
+          <span class="link-text">Dashboard</span>
+        </a>
+        <a href="add-task.html" class="nav-link">
+          <span class="icon">➕</span>
+          <span class="link-text">Add Task</span>
+        </a>
+        <a href="board.html" class="nav-link active">
+          <span class="icon">🗂</span>
+          <span class="link-text">Board</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page">
+
+    <!-- Header -->
+    <div class="page-header">
+      <h1 class="page-title">Task Board</h1>
+      <p class="page-subtitle">Drag cards between columns or use the action buttons to update progress</p>
+    </div>
+
+    <!-- Board -->
+    <div class="board-wrap">
+
+      <!-- To Do Column -->
+      <div class="board-col" id="col-todo">
+        <div class="board-col-header">
+          <div class="col-title-row">
+            <span class="col-dot todo"></span>
+            <span class="col-name">To Do</span>
+          </div>
+          <span class="col-count" id="count-todo">0</span>
+        </div>
+        <div class="board-cards" id="cards-todo"></div>
+      </div>
+
+      <!-- In Progress Column -->
+      <div class="board-col" id="col-inprogress">
+        <div class="board-col-header">
+          <div class="col-title-row">
+            <span class="col-dot in-progress"></span>
+            <span class="col-name">In Progress</span>
+          </div>
+          <span class="col-count" id="count-inprogress">0</span>
+        </div>
+        <div class="board-cards" id="cards-inprogress"></div>
+      </div>
+
+      <!-- Completed Column -->
+      <div class="board-col" id="col-completed">
+        <div class="board-col-header">
+          <div class="col-title-row">
+            <span class="col-dot completed"></span>
+            <span class="col-name">Completed</span>
+          </div>
+          <span class="col-count" id="count-completed">0</span>
+        </div>
+        <div class="board-cards" id="cards-completed"></div>
+      </div>
+
+    </div>
+
+    <!-- Add Task CTA if board empty -->
+    <div class="text-center mt-3" id="board-cta" style="display:none">
+      <a href="add-task.html" style="display:inline-block; padding: 12px 28px; background: var(--primary); color:white; border-radius: var(--radius-md); font-weight:600; text-decoration:none; font-size:0.95rem;">
+        + Add Your First Task
+      </a>
+    </div>
+
+  </div><!-- /page -->
+
+  <div class="toast" id="toast"></div>
+
+  <script src="storage.js"></script>
+  <script src="ai.js"></script>
+  <script src="ui.js"></script>
+  <script src="app.js"></script>
+
+  <script>
+    // Show CTA if no tasks
+    document.addEventListener('DOMContentLoaded', () => {
+      if (Storage.getAll().length === 0) {
+        document.getElementById('board-cta').style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>
